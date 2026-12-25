@@ -1,0 +1,6 @@
+fastapi
+anthropic
+psycopg[binary]
+requests
+python-dotenv
+tzdata

@@ -1,0 +1,8 @@
+.env
+__pycache__/
+.DS_Store
+.ipynb_checkpoints/
+apple_health_export/
+*.xml
+*.zip
+coach_test_results*.json

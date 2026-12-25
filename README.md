@@ -1,0 +1,112 @@
+# Salvo
+
+**A personal health app that puts my sleep, heart, workouts and food in one place, with an AI coach that answers from my own data.**
+
+[**Try the demo**](https://athlete-os-neon.vercel.app/demo) (made-up numbers, no login) &nbsp;|&nbsp; [**Watch the video**](docs/salvo.mp4) (45 seconds)
+
+<a href="docs/salvo.mp4"><img src="docs/salvo.gif" width="260" alt="Preview of the Salvo video: different devices connect to Salvo, then someone asks why they feel weak"></a>
+
+## Why I built it
+
+I played college soccer, and there was always a coach telling me what to eat, what to train and when to rest. When that ended, my data was still there, but in different apps. My watch knew how I slept, Hevy knew what I lifted, and nothing knew what I ate.
+
+So I built my own coach. I use it every day.
+
+## What it does
+
+![Four screens: today's plan, the AI coach, the 3D body and the recovery score](docs/screens.png)
+
+- **Today:** my next workout from Hevy, and how hard to go. After a bad night the weights go down. If only one muscle is tired, only its exercises do.
+- **Ask coach:** I type or say a question. The AI writes a SQL query, reads my data and answers. I can open the query behind every answer.
+- **Food:** I take a photo or say what I ate. The AI estimates calories and protein, and I check it before it saves.
+- **Body:** a 3D body that shows which muscles are ready and which need rest.
+- **Health:** a recovery score, and how many points each part adds or takes away.
+- **Morning question:** it asks how I feel before it shows the score, so the number can't change my answer.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[Hevy<br>workouts] -- webhook --> S
+  B[Apple Watch<br>sleep and heart] -- Health Auto Export --> S
+  C[Me<br>meals and habits] --> S
+  S[FastAPI on Vercel] --> D[(PostgreSQL<br>Supabase)]
+  S --> P[Web app]
+  P -- question --> AI[Claude]
+  AI -- read-only SQL --> D
+  AI -- answer --> P
+```
+
+New workouts and last night's sleep come in by themselves.
+
+## What I used, and for what
+
+| Tool | What it does in Salvo |
+|---|---|
+| **Vercel** | Keeps the app online. Every time I push to GitHub, it updates by itself |
+| **Supabase (PostgreSQL)** | The database. Workouts, sleep, heart, meals and habits all live here |
+| **FastAPI (Python)** | The server. It gets the data, cleans it and sends it to the page |
+| **Claude API** | The AI coach. It turns a question into SQL, reads the result and answers. It also estimates meals from a photo |
+| **Hevy API** | Sends my workouts and my training plan. A webhook tells the app when I finish a workout |
+| **Apple Watch and Health Auto Export** | Send my sleep, heart rate, HRV and activity every hour |
+| **Whisper on Groq** | Turns my voice into text, so I can talk instead of type |
+| **JavaScript and WebGL** | The page and the 3D body |
+| **GitHub** | Keeps the code and its history |
+
+## How I tested the AI
+
+An answer can sound good and still be wrong, so I didn't want to just trust it.
+
+| Test | Result |
+|---|---|
+| 20 questions where I already knew the right answer from a SQL query | 20 of 20 |
+| 5 trick questions about data that isn't there | It said the data was missing in all 5 |
+| 5 advice questions on two models | 3 of 5 with the smaller model, 5 of 5 with the bigger one, so I use the bigger one |
+| 20 coaching questions, with and without long coaching instructions, compared blind | The simpler version gave better answers, so I took the instructions out |
+
+These are early tests with few workouts in the database. Advice is harder to grade than numbers, and it can still have mistakes. That's why every answer shows its query.
+
+The tests are in [`fact_test.py`](fact_test.py) and [`coach_test.py`](coach_test.py).
+
+## Keeping the data safe
+
+- The AI uses a database user that can only read. I tried to delete data with it and the database said no.
+- The app is behind a login. The webhooks need a secret.
+- The demo never touches the database, the AI or the keys.
+- The app doesn't keep my meal photos or voice recordings.
+
+## What I learned
+
+- **A failed test can mean the test is wrong.** My first grader said 2 of 5, but when I read the answers, all 5 were right.
+- **Read the query, not only the score.** The AI thought it was 2024. The score looked fine, and only the SQL showed it.
+- **Let code do the math.** The model made mistakes counting sets, so now SQL and Python do every calculation.
+- **More instructions don't always help.** I only found out because I tested both versions.
+
+## What's next
+
+- Connect Whoop. Today it reads Apple Watch and Hevy.
+- Test the food estimates against real labels and a scale.
+- Repeat the advice tests when there are more workouts.
+
+## Run it yourself
+
+You need Python, a PostgreSQL database, a Claude API key and Hevy Pro (for its API).
+
+1. Run `schema.sql` in your database, with your own password for `claude_reader`.
+2. Copy `.env.example` to `.env` and fill it in.
+3. Install and start it:
+
+```bash
+pip install -r requirements.txt uvicorn
+uvicorn app:app
+```
+
+Then open http://localhost:8000. The demo is at `/demo`.
+
+## About this repo
+
+This is a clean copy of my app, without my health data. Salvo is a personal project, not medical advice.
+
+Food drawings: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft (MIT). 3D body: based on [MakeHuman](http://www.makehumancommunity.org/) (CC0). Fonts: Newsreader and Hanken Grotesk (SIL Open Font License).
+
+**Salvador Martinez** · [More projects](https://github.com/salvamtzromo)
