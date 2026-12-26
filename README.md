@@ -8,9 +8,9 @@
 
 ## Why I built it
 
-I played college soccer, and there was always a coach telling me what to eat, what to train and when to rest. When that ended, my data was still there, but in different apps. My watch knew how I slept, Hevy knew what I lifted, and nothing knew what I ate.
+**The problem:** I played college soccer, and there was always a coach telling me what to eat, what to train and when to rest. When that ended, I was on my own. I still had the data, but it was in different apps that don't talk to each other. My watch knew how I slept, Hevy knew what I lifted, and nothing knew what I ate. So when I felt weak in the gym, no app could tell me why.
 
-So I built my own coach. I use it every day.
+**What Salvo solves:** it puts everything in one place and looks at it together. I can ask "why do I feel so weak today?" and get an answer from my own sleep, food and workouts. Then it tells me how hard to train, which muscles need rest and what to eat. I don't have to open three apps and guess.
 
 ## What it does
 
