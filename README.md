@@ -55,7 +55,7 @@ New workouts and last night's sleep come in by themselves.
 
 ## How I tested the AI
 
-An answer can sound good and still be wrong, so I didn't want to just trust it.
+An answer can sound good and still be wrong, so I didn't want to just trust it. **I tested it with 50 questions:**
 
 | Test | Result |
 |---|---|
@@ -84,9 +84,9 @@ The tests are in [`fact_test.py`](fact_test.py) and [`coach_test.py`](coach_test
 
 ## What's next
 
-- Connect Whoop. Today it reads Apple Watch and Hevy.
-- Test the food estimates against real labels and a scale.
-- Repeat the advice tests when there are more workouts.
+- **More wearables.** Today it reads Apple Watch and Hevy. It already takes data from Apple Health, so others like Whoop, Oura or Garmin can be added.
+- **More accurate food.** Test the estimates against real labels and a scale.
+- **A coach that gets better with time.** The more weeks of data it has, the more it can find. I'll repeat the advice tests when there are more workouts, and fix what's weak.
 
 ## Run it yourself
 
