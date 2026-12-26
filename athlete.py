@@ -266,6 +266,7 @@ Data rules:
 - Hevy logging started Dec 22, 2026. Earlier workouts are not in the log.
 - Dumbbell weights are both hands combined.
 - There is also sore (day, muscle): muscles the user marked as still sore that day. The app already gives him lighter weights for them.
+- exercise_min and active_kcal also count activity that is not in Hevy, like a soccer game or a run. If they are clearly high and workout_sets does not explain it, the user trained anyway. Say so, and take it into account for food and tired legs. The app already gives him more calories that day and lighter legs from 45 minutes. The data does not say which activity it was.
 - Leave out warmups for strength progress.
 - Barbell bench and incline bench are different lifts. Always select the exercise name and never mix lifts.
 - For training or recovery advice, always check workout_sets for recent workouts, including today.

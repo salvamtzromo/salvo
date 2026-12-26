@@ -2,9 +2,9 @@
 
 **A personal health app that puts my sleep, heart, workouts and food in one place, with an AI coach that answers from my own data.**
 
-[**Try the demo**](https://athlete-os-neon.vercel.app/demo) (made-up numbers, no login) &nbsp;|&nbsp; [**Watch the video**](docs/salvo.mp4) (45 seconds)
+[**Try the demo**](https://athlete-os-neon.vercel.app/demo) (made-up numbers, no login)
 
-<a href="docs/salvo.mp4"><img src="docs/salvo.gif" width="260" alt="Preview of the Salvo video: different devices connect to Salvo, then someone asks why they feel weak"></a>
+[![The Today page: my next workout, the 3D body, training load, recovery, nutrition, sleep, strength and heart](docs/today.png)](https://athlete-os-neon.vercel.app/demo)
 
 ## Why I built it
 
@@ -16,11 +16,12 @@
 
 ![Four screens: today's plan, the AI coach, the 3D body and the recovery score](docs/screens.png)
 
-- **Today:** my next workout from Hevy, and how hard to go. After a bad night the weights go down. If only one muscle is tired, only its exercises do.
+- **Today:** my week in one look, my next workout from Hevy, and how hard to go. After a bad night the weights go down. If only one muscle is tired, only its exercises do.
 - **Ask coach:** I type or say a question. The AI writes a SQL query, reads my data and answers. I can open the query behind every answer.
-- **Food:** I take a photo or say what I ate. The AI estimates calories and protein, and I check it before it saves.
+- **Nutrition:** I take a photo or say what I ate. The AI estimates calories and protein, and I check it before it saves.
 - **Body:** a 3D body that shows which muscles are ready and which need rest.
-- **Health:** a recovery score, and how many points each part adds or takes away.
+- **Health:** a recovery score with the last 14 days and what adds or takes away points. Also my sleep by night, HRV and resting heart rate next to my usual.
+- **Activity outside the gym:** if I play a game or go for a run, that day's calories go up and my next leg workout gets lighter.
 - **Morning question:** it asks how I feel before it shows the score, so the number can't change my answer.
 
 ## How it works
@@ -86,6 +87,7 @@ The tests are in [`fact_test.py`](fact_test.py) and [`coach_test.py`](coach_test
 
 - **More wearables.** Today it reads Apple Watch and Hevy. It already takes data from Apple Health, so others like Whoop, Oura or Garmin can be added.
 - **More accurate food.** Test the estimates against real labels and a scale.
+- **Strength by muscle.** Tell me which muscles are getting stronger and which aren't moving, once there are enough workouts to compare.
 - **A coach that gets better with time.** The more weeks of data it has, the more it can find. I'll repeat the advice tests when there are more workouts, and fix what's weak.
 
 ## Run it yourself
@@ -107,6 +109,6 @@ Then open http://localhost:8000. The demo is at `/demo`.
 
 This is a clean copy of my app, without my health data. Salvo is a personal project, not medical advice.
 
-Food drawings: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft (MIT). 3D body: based on [MakeHuman](http://www.makehumancommunity.org/) (CC0). Fonts: Newsreader and Hanken Grotesk (SIL Open Font License).
+Food drawings: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft (MIT). 3D body: based on [MakeHuman](http://www.makehumancommunity.org/) (CC0). Font: Inter (SIL Open Font License).
 
 **Salvador Martinez** · [More projects](https://github.com/salvamtzromo)
