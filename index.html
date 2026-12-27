@@ -197,6 +197,37 @@ nav button{font-size:12px}
 .tone .seg{background:rgb(0 0 0/.18)}.tone .seg button{color:rgb(255 255 255/.8)}.tone .seg button[aria-pressed=true]{background:#fff;color:var(--deep)}
 body[data-view=health] #moveCard{--chart:#2b8089}.tone.power{--dot:#3a66bd}.tone.heart{--dot:#a94442}.nightSay{margin-top:14px;font-size:14px}.shades{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:4px;font-size:13.500px;color:var(--soft)}.shades span{display:flex;align-items:center;gap:7px}.shades i{width:10px;height:10px;border-radius:3px;background:#fff}.shades b{color:#fff;font-weight:500}
 .tone.power .plot,.tone.heart .plot{--w:255 255 255}
+
+.stats4{grid-template-columns:repeat(4,auto);gap:14px 30px}.stats4 button{display:block;text-align:left;border-radius:14px;padding:8px 10px;margin:-8px -10px;transition:background .2s}.stats4 button:hover{background:rgb(255 255 255/.6)}.stats4 button:active{background:#fff}.stats4 i{display:inline-flex;align-items:center;gap:3px}.stats4 i svg{width:10px;height:10px;stroke-width:2.600;opacity:.55;margin-right:-3px}.stats4 b{font-size:24px}#weightCard,#ringCard,#sleepCard{scroll-margin-top:20px}
+@media(max-width:760px){.stats4{grid-template-columns:auto auto;gap:18px 26px}.stats4 b{font-size:21px}}
+
+.gains .msc b{display:block;font-size:20px;font-weight:500;letter-spacing:-.02em;line-height:1.2}.gains .msc span span{display:block}.gains .msc span span::after{display:none}.liftrow{width:100%;text-align:left;font-size:15px;display:grid!important;grid-template-columns:minmax(0,1fr) auto 58px!important;gap:12px;align-items:center;color:#fff}.liftrow b{text-align:right;font-weight:600}.liftrow .soft{font-size:13.500px}#musCard,#trendCard{scroll-margin-top:16px}
+
+/* Layered glass: soft colors that stay still behind everything, a see-through card on top with a second sheet under its edge, and lighter glass pieces inside */
+:root{--card:rgb(255 255 255/.5);--fill:rgb(255 255 255/.5);--faint:#667089;--edge:rgb(255 255 255/.8);--sheet:0 13px 0 -6px rgb(255 255 255/.34),0 14px 0 -6px rgb(255 255 255/.3);--lift:0 18px 40px -12px rgb(38 54 110/.2);--piece:rgb(255 255 255/.46)}
+html{background:#d9e1f4}body{background:none}
+body::before{content:"";position:fixed;inset:-60px;z-index:-2;pointer-events:none;background:radial-gradient(46vmax 40vmax at 96% 4%,#a9bdfb,transparent 72%),radial-gradient(40vmax 38vmax at -4% 34%,#a6e0d6,transparent 72%),radial-gradient(44vmax 40vmax at 84% 62%,#cdb7f5,transparent 72%),radial-gradient(42vmax 34vmax at 18% 98%,#ffd0b0,transparent 72%),linear-gradient(#eaf0fc,#dde5f7)}
+.card,nav,.w7:has(.body3),.w5:has(+.none),.card:has(>.body3){background:linear-gradient(150deg,rgb(255 255 255/.72),rgb(255 255 255/.36) 46%,rgb(255 255 255/.5));border:1px solid var(--edge);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgb(255 255 255/.35),var(--sheet),var(--lift)}
+nav{-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7)}
+.grid{gap:24px 18px}.ct{gap:24px 18px;margin:24px 0}#mainTwo{margin:24px 0}#eatNow,.insight,#activeCard{margin-bottom:24px!important}
+.nextup,#now>.card{background:linear-gradient(150deg,rgb(255 255 255/.78),rgb(255 255 255/.48));border:1px solid var(--edge);box-shadow:inset 0 1px 0 #fff,var(--sheet),var(--lift);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6)}
+.pill:not(.main):not(.hero .pill):not(.nextup>.pill):not(.on),.stats4 i{background:rgb(255 255 255/.55);border:1px solid rgb(255 255 255/.85);box-shadow:inset 0 1px 0 #fff,0 3px 10px -3px rgb(38 54 110/.16)}.stats4 button:hover{background:rgb(255 255 255/.4)}
+.card:not(.tone) .msc{background:var(--piece);box-shadow:inset 0 0 0 1px rgb(255 255 255/.7),0 6px 14px -8px rgb(38 54 110/.25)}.card:not(.tone) .msc:hover{background:rgb(255 255 255/.7)}.card:not(.tone) .msc[aria-pressed=true]{background:rgb(255 255 255/.85);box-shadow:inset 0 0 0 1.500px rgb(var(--w)/.3)}
+.card .nextup{box-shadow:inset 0 1px 0 #fff,0 10px 24px -10px rgb(38 54 110/.25)}.dcol[aria-pressed=true]{background:rgb(255 255 255/.85)!important}#plan,#voice{background:rgb(70 86 135/.38)}
+.card:not(.tone) :is(.seg,.ask),header .seg,#coach .ask{background:rgb(255 255 255/.5);box-shadow:inset 0 0 0 1px rgb(255 255 255/.8),inset 0 2px 5px rgb(38 54 110/.08)}
+/* colored glass */
+.tone{border:1px solid rgb(255 255 255/.34)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.5),inset 0 0 40px rgb(255 255 255/.06),0 13px 0 -6px color-mix(in srgb,var(--dot) 34%,transparent),var(--lift)!important}
+.tone::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(128deg,rgb(255 255 255/.24),rgb(255 255 255/.05) 30%,transparent 46%)}
+.tone.food{background:linear-gradient(175deg,rgb(190 76 18/.92),rgb(214 102 38/.8))}.tone.sleep{background:linear-gradient(175deg,rgb(62 55 128/.92),rgb(112 100 196/.8))}.tone.heart{background:linear-gradient(175deg,rgb(128 36 40/.92),rgb(188 74 70/.8))}.tone.power{background:linear-gradient(175deg,rgb(28 64 144/.92),rgb(66 110 204/.8))}.tone.load,#trendCard.tone{background:linear-gradient(178deg,rgb(24 66 76/.93),rgb(38 116 126/.82))}.tone.rec{background:linear-gradient(178deg,rgb(18 56 39/.93),rgb(42 104 70/.84))}.tone.good{background:linear-gradient(175deg,rgb(46 98 40/.92),rgb(74 134 56/.84))}.tone.low{background:linear-gradient(175deg,rgb(138 34 34/.92),rgb(196 70 62/.82))}
+.tone .tag,.tone .pill:not(.main){background:rgb(255 255 255/.16)!important;border:1px solid rgb(255 255 255/.28)!important;box-shadow:none!important}
+/* on top of everything */
+#coach,.vcard{background:linear-gradient(160deg,rgb(255 255 255/.92),rgb(244 247 255/.84));border:1px solid var(--edge);-webkit-backdrop-filter:blur(30px) saturate(1.7);backdrop-filter:blur(30px) saturate(1.7)}
+#coachBtn{background:rgb(20 27 45/.84)!important;border:1px solid rgb(255 255 255/.22);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:inset 0 1px 0 rgb(255 255 255/.25),0 14px 30px -8px rgb(20 27 45/.5)}
+#voice .vcard{background:linear-gradient(180deg,rgb(32 58 99/.82),rgb(19 35 63/.86))}
+.gains .msc .soft{white-space:nowrap;font-size:13px}.gains{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1080px){.gains{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+@media(max-width:760px){.grid{gap:20px}.ct{gap:20px 12px;margin:20px 0}#mainTwo{margin:20px 0}#eatNow,.insight,#activeCard,#now{margin-bottom:20px!important}nav{background:linear-gradient(150deg,rgb(255 255 255/.88),rgb(247 249 255/.76));box-shadow:inset 0 1px 0 #fff,0 14px 34px -8px rgb(38 54 110/.35)}.gains .msc{gap:8px;padding-right:4px}}
+@media(prefers-reduced-transparency:reduce){:root{--card:#fff;--piece:#eef2fa}.card:not(.tone),nav,.nextup,#coach,.vcard{background:#fff}}
 </style>
 </head>
 <body class="loading">
@@ -394,7 +425,7 @@ const groupOf = ex => Object.keys(GROUPS).find(g => GROUPS[g].includes(musclesOf
 
 /* ---------- data ---------- */
 let sore = null, checkReady = false, checks = [], days = [], sets = [], sessions = [], meals = [], foodReady = true, height = null, insight = null, insightState = "", insightAgain = false, changes = 0, writing = false;
-const state = {view:"today", muscle:null, loadDay:null, pickNight:null, sleepRange:7, ask:null, only:"plan", range:7, body:"rest", weekRange:0, pickDay:"", healthRange:30, metric:"sleep_hours", shown:{}, factor:"time", all:false, menu:false, idea:0, trend:"", draft:null, photo:null, guessing:false, foodNote:"", foodChart:"calories", del:null, turns:[]};
+const state = {view:"today", muscle:null, loadDay:null, pickNight:null, sleepRange:7, ask:null, only:"plan", range:7, body:"rest", weekRange:0, pickDay:"", healthRange:30, metric:"sleep_hours", shown:{}, factor:"time", gainRange:28, all:false, menu:false, idea:0, trend:"", draft:null, photo:null, guessing:false, foodNote:"", foodChart:"calories", del:null, turns:[]};
 
 async function api(path, body, method = "POST") {
   const r = await fetch(path, body === undefined ? {} : {method, headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
@@ -867,9 +898,16 @@ function factor(key, scored) {
   return {groups, say, clear:ok.length > 1 && ok[0].avg - ok.at(-1).avg >= 1.5};
 }
 // Overall strength: how far each repeated lift is from the first time he did it, averaged after every workout
-function overall(lifts) {
-  const again = lifts.filter(l => l.h.length > 1);
-  return [...sessions].reverse().map(w => ({day:w.day, title:w.title, v:again.length ? mean(again.map(l => { const now = l.h.findLast(x => x.day <= w.day); return now ? (now.v / l.h[0].v - 1) * 100 : 0; })) : 0}));
+function overall(lifts, from) {
+  const again = lifts.filter(l => gain(l, from) != null);
+  return [...sessions].reverse().filter(w => !from || w.day > from).map(w => ({day:w.day, title:w.title, v:again.length ? mean(again.map(l => { const now = l.h.findLast(x => x.day <= w.day), base = baseOf(l, from); return now && now.day > base.day ? (now.v / base.v - 1) * 100 : 0; })) : 0}));
+}
+// Where a lift started: its first time ever, or how it was on a date
+const baseOf = (l, from) => from && l.h.findLast(x => x.day <= from) || l.h[0];
+const gain = (l, from) => { const b = baseOf(l, from); return b.day === l.last.day ? null : (l.last.v / b.v - 1) * 100; };
+// Strength of each muscle: the average change of the lifts where it's the main one, so all of them together give the overall number
+function byMuscle(lifts, from) {
+  return Object.keys(MUSCLES).map(k => { const all = lifts.filter(l => musclesOf(l.ex)[0] === k), again = all.filter(l => gain(l, from) != null); return {k, all, again, v:again.length ? mean(again.map(l => gain(l, from))) : null}; }).filter(m => m.all.length).sort((a, b) => (b.v ?? -1e9) - (a.v ?? -1e9));
 }
 
 /* ---------- weight and height ---------- */
@@ -877,7 +915,7 @@ const feet = n => n ? `${Math.floor(n / 12)}′${n % 12}″` : "Not set";
 const weighIns = () => days.filter(d => d.weight_lb != null);
 function bodyCard() {
   const w = weighIns(), last = w.at(-1), before = w.filter(d => ago(d.day) >= 21).at(-1), diff = last && before && before !== last ? last.weight_lb - before.weight_lb : null;
-  return `<div class="card w12"><div class="head"><h2>Weight</h2><span class="tag">${last ? "Updated " + when(last.day) : "No weight yet"}</span></div>
+  return `<div class="card w12" id="weightCard"><div class="head"><h2>Weight</h2><span class="tag">${last ? "Updated " + when(last.day) : "No weight yet"}</span></div>
     <div class="weigh"><div><div class="big">${last ? last.weight_lb : "–"}<small>lb</small></div><p class="soft">${diff == null ? "Update it about once a week, same time of day." : Math.abs(diff) < 1 ? "About the same as 3 weeks ago." : `${diff > 0 ? "Up" : "Down"} ${Math.abs(diff).toFixed(1)} lb in ${plural(Math.round(ago(before.day) / 7), "week")}.`}</p>
       <form class="ask" id="weightForm" style="margin-top:14px"><input id="weight" type="number" inputmode="decimal" step="0.1" min="70" max="700" aria-label="Your weight in pounds" placeholder="New weight in lb"><button aria-label="Save weight">${icon('<path d="M5 12.500 10 17.500 19 7.500"/>')}</button></form><p id="foodNote" class="up small" role="status" style="margin-top:8px" ${state.foodNote ? "" : "hidden"}>${esc(state.foodNote)}</p></div>
     ${w.length > 1 ? plot(w.map(d => ({v:+d.weight_lb, short:day(d.day, {month:"short", day:"numeric"}), long:day(d.day)})), {show:v => v + " lb", label:"Weight over time", H:170}) : ""}</div></div>`;
@@ -910,7 +948,7 @@ function picByName(i) {
   const t = i.food.toLowerCase(), dish = DISHES.find(d => d[0].test(t)); if (dish) return dish[1];
   return FOODPICS.map(([find, name]) => [t.search(find), name]).filter(x => x[0] >= 0).sort((a, b) => a[0] - b[0])[0]?.[1] || "plate";
 }
-// Foods without their own drawing use the closest one.
+// The app shows real photos. The public demo keeps the free drawings, because the photos are only for personal use.
 const DRAWN = {lasagna:"pasta", soup:"stew", fried_rice:"rice", falafel:"meat", cheesecake:"cake", brownie:"cake", omelet:"fried_egg", peanut_butter:"nuts", yogurt:"bowl", oatmeal:"bowl", wings:"chicken", ham:"meat", sausage:"meat", salmon:"fish", tuna:"fish", toast:"bread", ground_beef:"meat", chicken_breast:"chicken", fried_chicken:"chicken", nuggets:"chicken", turkey:"chicken", pork_chop:"meat", meatballs:"meat", scrambled_eggs:"fried_egg", boiled_egg:"egg", baked_potato:"potato", granola:"bowl", refried_beans:"beans", milkshake:"smoothie", corn_tortilla:"flatbread", tofu:"plate", green_beans:"leafy_greens", asparagus:"leafy_greens", zucchini:"cucumber", peas:"leafy_greens", vegetables:"broccoli"};
 const picSrc = n => `/pictures/${DRAWN[n] || n}.webp`;
 // up to three pictures, the foods with the most calories first
@@ -1189,27 +1227,35 @@ function week(tabs) {
 
 const VIEWS = {
   progress() {
-    const {lifts, scored, every} = progress(), known = lifts.filter(l => l.state !== "new"), n = s => known.filter(l => l.state === s).length, up = n("up"), down = n("down"), f = factor(state.factor, scored);
-    const head = !sessions.length ? ["No workouts yet.", "Log one in Hevy to start."] : !known.length ? ["This is your starting point.", "Your next workout draws the line."] : up > down ? ["You're getting stronger.", `${up} of ${plural(known.length, "lift")} up.`] : down > up ? ["Your lifts are slipping.", `${down} of ${plural(known.length, "lift")} down.`] : ["You're holding steady.", `${up} up, ${down} down.`];
-    // The line: everything together, or the lift he tapped
-    const one = every.find(l => l.ex === state.trend), sign = v => (v > .05 ? "+" : v < -.05 ? "−" : "") + Math.abs(v).toFixed(Math.abs(v) < 10 ? 1 : 0) + "%", d = (x, long) => day(x, long ? undefined : {month:"short", day:"numeric"});
-    const pts = one ? one.h.map(x => ({v:x.v, short:d(x.day), long:d(x.day, 1), note:`${x.top.weight_lb} lb for ${x.top.reps}`})) : overall(every).map(x => ({v:x.v, short:d(x.day), long:d(x.day, 1), note:esc(x.title)}));
-    const gain = one ? (one.last.v / one.h[0].v - 1) * 100 : pts.at(-1)?.v ?? 0;
-    // Bars: change for lifts done more than once, or the starting strength when nothing repeats yet
-    const start = !known.length, list = start ? [...lifts].sort((a, b) => b.last.v - a.last.v) : known.sort((a, b) => b.last.change - a.last.change), val = l => start ? l.last.v : l.last.change * 100;
+    const {lifts, scored, every} = progress(), f = factor(state.factor, scored);
+    // Compare with 4 weeks ago once there's that much, and until then with the first time
+    const first = sessions.at(-1)?.day, long4 = first && ago(first) > 28, from = long4 && +state.gainRange === 28 ? shift(TODAY, -28) : null, d = (x, long) => day(x, long ? undefined : {month:"short", day:"numeric"}), since = from ? "in 4 weeks" : first ? `since ${d(first)}` : "";
+    const short = ex => esc(ex.replace(/ \((Barbell|Dumbbell|Cable|Machine)\)/, "")), sign = v => (v > .05 ? "+" : v < -.05 ? "−" : "") + Math.abs(v).toFixed(Math.abs(v) < 10 ? 1 : 0) + "%", tone = v => v == null ? "#dfe6f5" : v > 1.5 ? "#2f6fdd" : v < -1.5 ? "#d9544b" : "#a9bdea";
+    // The line: everything together, or the muscle or lift he tapped
+    const mus = byMuscle(every, from), part = mus.find(m => "m:" + m.k === state.trend), one = every.find(l => l.ex === state.trend);
+    const pts = one ? one.h.map(x => ({v:x.v, short:d(x.day), long:d(x.day, 1), note:`${x.top.weight_lb} lb for ${x.top.reps}`})) : overall(part ? part.all : every, from).filter(x => !part || part.all.some(l => l.h.some(h => h.day === x.day))).map(x => ({v:x.v, short:d(x.day), long:d(x.day, 1), note:esc(x.title)}));
+    const total = every.map(l => gain(l, from)).filter(v => v != null), all1 = total.length ? mean(total) : null;
+    const muscles = !mus.length ? "" : `<div class="card w12" id="musCard"><div class="head"><h2>Strength by muscle</h2>${long4 ? seg("gainRange", [[28, "4 weeks"], [0, "Since the start"]], state.gainRange) : ""}</div>
+        <div class="mscs gains">${mus.map(m => `<button class="msc" data-trend="m:${m.k}" aria-pressed="${!!part && part.k === m.k}" aria-label="${MUSCLES[m.k]}: ${m.v == null ? "no change to show yet" : sign(m.v) + " " + since}. Shows its lifts.">${body3.ok ? `<img data-thumb="${m.k}|${tone(m.v)}" alt="">` : ""}<span><span class="soft small">${MUSCLES[m.k]}</span><b>${m.v == null ? "New" : sign(m.v)}</b><span class="soft small">${m.v == null ? "train it again" : plural(m.again.length, "lift")}</span></span></button>`).join("")}</div>
+        <p class="soft small" style="margin-top:14px">${long4 ? "Tap a muscle to see its lifts." : `You started on ${d(first)}, so these numbers will still jump a lot. They get steady around ${d(shift(first, 28))}.`}</p></div>`;
+    // Bars: change of each lift, or the starting strength when nothing repeats yet
+    const start = all1 == null, pool = lifts.filter(l => start || gain(l, from) != null), val = l => start ? l.last.v : gain(l, from), list = pool.sort((a, b) => val(b) - val(a));
     const show = state.all || list.length <= 10 ? list : [...list.slice(0, 5), ...list.slice(-5)], hi = Math.max(1, ...list.map(val)), lo = Math.min(0, ...list.map(val)), pc = v => (v - lo) / (hi - lo) * 100;
-    const bars = show.map(l => { const v = val(l); return `<button class="pbar" data-trend="${esc(l.ex)}" aria-pressed="${l.ex === state.trend}"><span>${esc(l.ex.replace(/ \((Barbell|Dumbbell|Cable|Machine)\)/, ""))}</span><i style="--z:${pc(0)}%;--l:${pc(Math.min(0, v))}%;--w:${pc(Math.max(0, v)) - pc(Math.min(0, v))}%;--c:${start ? "var(--cream)" : v < 0 ? "#8d97ab" : "var(--hot)"}"></i><span>${start ? num(v) : sign(v)}</span></button>`; }).join("");
+    const bars = show.map(l => { const v = val(l); return `<button class="pbar" data-trend="${esc(l.ex)}" aria-pressed="${l.ex === state.trend}"><span>${short(l.ex)}</span><i style="--z:${pc(0)}%;--l:${pc(Math.min(0, v))}%;--w:${pc(Math.max(0, v)) - pc(Math.min(0, v))}%;--c:${start ? "var(--cream)" : v < 0 ? "#8d97ab" : "var(--hot)"}"></i><span>${start ? num(v) : sign(v)}</span></button>`; }).join("");
     const got = f.groups.filter(g => g.avg != null), top1 = Math.max(1, ...got.map(g => g.avg)), low1 = Math.min(0, ...got.map(g => g.avg)), y = v => 16 + (top1 - v) / (top1 - low1) * 84;
     const cols = f.groups.map(g => `<div>${g.avg == null ? `<div class="box wait" style="--h:${g.v.length / NEED * 100}%">${g.v.length} of ${NEED}</div>` : `<div class="box" style="--z:${y(0)}%;--t:${y(Math.max(0, g.avg))}%;--h:${y(Math.min(0, g.avg)) - y(Math.max(0, g.avg))}%;--c:${g === got.toSorted((a, b) => b.avg - a.avg)[0] && f.clear ? "var(--hot)" : "var(--cream)"}"><i></i><b>${sign(g.avg)}</b></div>`}${g.name}</div>`).join("");
-    return top("Am I improving?", ...head, "Tap a bar to see that lift and its sets.") + `
-    <div class="grid">${pts.length < 2 && !one ? "" : `<div class="card w12 tone power" id="trendCard"><div class="head"><h2>${one ? esc(one.ex) : "Overall strength"}</h2>${one ? `<button class="pill" data-trend="">Show all lifts together</button>` : ""}</div>
-        <div class="big">${one ? num(one.last.v) + "<small>lb estimated max</small>" : pts.length > 1 ? sign(gain) + `<small>since ${pts[0].short}</small>` : ""}</div>
-        ${plot(pts, {show:v => one ? num(v) + " lb estimated max" : sign(v), label:one ? one.ex : "Overall strength", H:pts.length < 2 ? 110 : 270})}
+    const head = !sessions.length ? ["No workouts yet.", "Log one in Hevy to start."] : all1 == null ? ["This is your starting point.", "Your next workout draws the line."] : [all1 > 1.5 ? "You're getting stronger." : all1 < -1.5 ? "Your lifts are slipping." : "You're holding steady.", `${sign(all1)} ${since}.`];
+    return top("Am I improving?", ...head, "Tap a muscle or a lift to see more.") + `
+    <div class="grid">${pts.length < 2 && !one && !part ? "" : `<div class="card w12 tone power" id="trendCard"><div class="head"><h2>${one ? esc(one.ex) : part ? MUSCLES[part.k] : "Overall strength"}</h2>${one || part ? `<button class="pill" data-trend="">Show overall</button>` : ""}</div>
+        <div class="big">${one ? num(one.last.v) + "<small>lb estimated max</small>" : part ? part.v == null ? "New" : sign(part.v) + `<small>${since}</small>` : all1 == null ? "" : sign(all1) + `<small>${since}</small>`}</div>
+        ${pts.length < 2 && part ? "" : plot(pts, {show:v => one ? num(v) + " lb estimated max" : sign(v), label:one ? one.ex : part ? MUSCLES[part.k] : "Overall strength", H:pts.length < 2 ? 110 : 270})}
+        ${part ? `<div style="margin-top:14px">${part.all.map(l => `<button class="setrow liftrow" data-trend="${esc(l.ex)}"><span>${short(l.ex)}</span><span class="soft">${baseOf(l, from).day === l.last.day ? "" : num(baseOf(l, from).v) + " to "}${num(l.last.v)} lb max</span><b>${gain(l, from) == null ? "New" : sign(gain(l, from))}</b></button>`).join("")}</div>` : ""}
         ${one ? `<div style="margin-top:14px">${sessions.map(w => [w, w.lifts.find(l => l[0].exercise === one.ex)]).filter(x => x[1]).slice(0, 4).map(([w, l]) => `<div class="setrow"><span class="soft">${day(w.day)}</span><div class="dots">${l.map(s => `<span>${s.weight_lb} × ${s.reps}</span>`).join("")}</div></div>`).join("")}</div>` : ""}</div>`}
-      <div class="card w7"><div class="head"><h2>${start ? "Starting strength" : "Each lift"}</h2><span class="tag">${start ? "estimated max, lb" : "vs your last 3 times"}</span></div><div>${bars || `<p class="soft">Nothing logged in the last 28 days.</p>`}</div>${list.length > 10 ? `<button class="pill" data-all style="margin-top:12px;align-self:center">${state.all ? "Show fewer" : `Show all ${list.length}`}</button>` : ""}</div>
+      ${muscles}
+      <div class="card w7"><div class="head"><h2>${start ? "Starting strength" : "Each lift"}</h2><span class="tag">${start ? "estimated max, lb" : since}</span></div><div>${bars || `<p class="soft">Nothing logged in the last 28 days.</p>`}</div>${list.length > 10 ? `<button class="pill" data-all style="margin-top:12px;align-self:center">${state.all ? "Show fewer" : `Show all ${list.length}`}</button>` : ""}</div>
       <div class="card w5" id="factor" style="align-self:start"><div class="head"><h2>What works for you</h2></div>${seg("factor", Object.entries(FACTORS).map(([k, v]) => [k, v[0]]), state.factor)}
         <div class="cols">${cols}</div><p style="margin-top:14px;font-weight:650">${f.say}</p></div></div>
-    <footer>Strength is estimated from your best set each time (weight and reps). What works for you compares each workout with your last 3 times doing the same lifts. It shows patterns, not proof.</footer>`;
+    <footer>Strength is estimated from your best set each time (weight and reps). A muscle's number is the average of the lifts where it does most of the work, and overall is the average of all your lifts. What works for you compares each workout with your last 3 times doing the same lifts. It shows patterns, not proof.</footer>`;
   },
 
   today() {
@@ -1226,20 +1272,26 @@ const VIEWS = {
     const C = 2 * Math.PI * 42, ring = (pct, c, inside) => `<div class="mini"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/>${pct > 0 ? `<circle class="arc" style="--c:${c}" cx="50" cy="50" r="42" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-to="${C * (1 - Math.min(1, pct))}"/>` : ""}</svg><span>${inside}</span></div>`;
     const tick = icon('<path d="M5 12.500 10 17.500 19 7.500"/>'), arrow = '<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
     const tile = (go, name, pic, say, sub) => `<div class="card tile" data-go="${go}"${go === "body" ? ' data-body="rest"' : ""} role="button" tabindex="0"><div class="head"><h2>${name}</h2>${arrow}</div><div class="pic" inert>${pic}</div><p style="font-size:18px;font-weight:650">${say}</p><p class="soft">${sub}</p></div>`;
-    const notReady = Object.keys(MAIN).filter(x => left(x) > 0).sort((x, y) => left(x) - left(y)), known = progress().lifts.filter(l => l.state !== "new"), up = known.filter(l => l.state === "up").length, down = known.filter(l => l.state === "down").length, line = overall(progress().every);
+    const notReady = Object.keys(MAIN).filter(x => left(x) > 0).sort((x, y) => left(x) - left(y)), known = progress().lifts.filter(l => l.state !== "new"), every2 = progress().every, from4 = sessions.length && ago(sessions.at(-1).day) > 28 ? shift(TODAY, -28) : null, line = overall(every2, from4), bestM = byMuscle(every2, from4).find(m => m.v > 1.5);
     const feel = quiet ? ["Hidden until you answer.", "So your answer is really yours."] : a.score == null ? ["Not enough data yet.", "It needs last night's numbers."] : a.score >= 60 ? ["You're well recovered.", a.why] : a.score < 35 ? ["Your body looks tired.", a.why] : ["You're recovered as usual.", a.why];
     const weighed = weighIns().at(-1);
-    const hr = days.filter(d => d.hrv != null).slice(-14), wk = days.filter(d => d.day >= monday), sumOf = k => wk.reduce((a, d) => a + (+d[k] || 0), 0), slept = wk.map(d => +d.sleep_hours).filter(Boolean), lifted = sets.filter(s => s.day >= monday && s.set_type !== "warmup" && s.weight_lb && s.reps).reduce((a, s) => a + s.weight_lb * s.reps, 0);
-    const stats4 = [["Lifted", num(lifted), "lb", "this week"], ["Burned", sumOf("active_kcal") ? num(sumOf("active_kcal")) : "–", sumOf("active_kcal") ? "kcal" : "", "moving this week"], ["Active", num(sumOf("exercise_min")), "min", "goal is 150"], ["Sleep", slept.length ? hm(mean(slept)) : "–", "", "average this week"]].map(([n, v, u, s]) => `<div><i>${n}</i><b>${v}<small>${u}</small></b><span>${s}</span></div>`).join("");
+    const hr = days.filter(d => d.hrv != null).slice(-14), wNow = weighIns().at(-1), wOld = weighIns().filter(d => ago(d.day) >= 21).at(-1), wDiff = wNow && wOld && wOld !== wNow ? wNow.weight_lb - wOld.weight_lb : null;
+    const napless = days.filter(d => d.sleep_hours != null && ago(d.day) < 7).map(d => d.sleep_hours);
+    // Protein and calories left today, sleep and weight. Each one opens its page
+    const pDays = Array.from({length:7}, (_, i) => shift(TODAY, i - 7)).map(d => meals.filter(m => m.day === d)).filter(l => l.length).map(l => eaten(l).protein_g), pAvg = pDays.length ? Math.round(mean(pDays)) : null; // today isn't over, so it's not in the average
+    const stats3 = [g.protein_g ? ["Protein", pLeft > 5 ? pLeft : "Done", pLeft > 5 ? "g" : "", pLeft > 5 ? "to go today" : `${g.protein_g} g goal`, "food", "ringCard"] : ["Protein", "–", "", "add your weight", "body", "weightCard"],
+      g.calories ? ["Calories", num(Math.abs(kLeft)), "", kLeft >= 0 ? "left today" : "over your goal", "food", "ringCard"] : ["Calories", num(sum.calories), "", "eaten today", "food", "ringCard"],
+      ["Sleep", napless.length ? hm(mean(napless)) : "–", "", "average this week", "health", "sleepCard"],
+      ["Weight", wNow ? wNow.weight_lb : "–", wNow ? "lb" : "", !wNow ? "add it" : wDiff == null ? `from ${when(wNow.day)}` : Math.abs(wDiff) < 1 ? "same as 3 weeks ago" : `${wDiff > 0 ? "+" : "−"}${Math.abs(wDiff).toFixed(1)} in ${plural(Math.round(ago(wOld.day) / 7), "week")}`, "body", "weightCard"]].map(([n, v, u, s, page, spot]) => `<button data-go="${page}"${page === "body" ? ' data-body="rest"' : ""} data-to="${spot}" aria-label="${n}: ${v} ${u} ${s}. Opens ${{body:"Body", health:"Health"}[page] || "Nutrition"}."><i>${n}${icon('<path d="M9 5l7 7-7 7"/>')}</i><b>${v}<small>${u}</small></b><span>${s}</span></button>`).join("");
     const night = days.findLast(d => d.sleep_hours != null), up2 = line.at(-1)?.v, spark = v => { const lo = Math.min(...v), hi = Math.max(...v), P = v.map((y, i) => [i / Math.max(1, v.length - 1) * 100, 40 - (y - lo) / (hi - lo || 1) * 36]); return `<svg viewBox="0 0 100 44" preserveAspectRatio="none"><path d="M${P.map(p => p.map(n => n.toFixed(1)).join(" ")).join("L")}" fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg>`; };
     const barsOf = v => { const hi = Math.max(...v, 1); return `<svg viewBox="0 0 ${v.length * 10} 44" preserveAspectRatio="none">${v.map((y, i) => `<rect x="${i * 10 + 1.500}" y="${44 - Math.max(3, y / hi * 42)}" width="7" height="${Math.max(3, y / hi * 42)}" rx="2" fill="rgb(255 255 255/${i === v.length - 1 ? 1 : .42})"/>`).join("")}</svg>`; }, week7 = Array.from({length:7}, (_, i) => shift(TODAY, i - 6)), ct = (go2, tone, name, art, n, unit, sub) => `<div class="card tone ${tone}" data-go="${go2}" role="button" tabindex="0"><h2>${name}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></h2><div class="art">${art}</div><div class="n">${n}<small>${unit}</small></div><p>${sub}</p></div>`;
     const look = next && plan.days[next.kind]?.exercises.length ? Object.fromEntries(Object.entries(readyFor(next.d, next.kind).colors).map(([k, [c]]) => [k, [c, c === REST.ready[1] ? .45 : .88]])) : Object.fromEntries(Object.keys(MUSCLES).map(k => [k, [REST[rec[k].state][1], rec[k].left > 0 ? .9 : .25]])), has3 = startBody(); if (has3) { body3.look = {colors:look, pick:null}; faceWorkout(); }
-    return `<div class="main3">${has3 ? `<div class="body3 top3" aria-hidden="true"></div>` : ""}` + top(`<span class="brand"><img src="/apple-touch-icon.png?v=3" alt="" width="26" height="26">Salvo</span>${day(TODAY, {weekday:"long", month:"long", day:"numeric"})}`, `<span class="hi">Hi${NAME ? ` ${NAME}` : ""},</span>`, did ? `you finished <b>${esc(kindOf(sessions[0]).toLowerCase())}</b> today.` : rest ? `your week is <b>done</b>, ${week} of ${WEEK_GOAL}.` : week ? `you've done <b>${week} of ${WEEK_GOAL}</b> workouts this week.` : `your week starts with <b>${next ? next.kind.toLowerCase() : "your next workout"}</b>.`, `</p><div class="stats4">${stats4}</div><p>`, DEMO ? `<button class="pill" data-go="sources">How it works</button>` : "") + `
+    return `<div class="main3">${has3 ? `<div class="body3 top3" aria-hidden="true"></div>` : ""}` + top(`<span class="brand"><img src="/apple-touch-icon.png?v=3" alt="" width="26" height="26">Salvo</span>${day(TODAY, {weekday:"long", month:"long", day:"numeric"})}`, `<span class="hi">Hi${NAME ? ` ${NAME}` : ""},</span>`, did ? `you finished <b>${esc(kindOf(sessions[0]).toLowerCase())}</b> today.` : rest ? `your week is <b>done</b>, ${week} of ${WEEK_GOAL}.` : week ? `you've done <b>${week} of ${WEEK_GOAL}</b> workouts this week.` : `your week starts with <b>${next ? next.kind.toLowerCase() : "your next workout"}</b>.`, `</p><div class="stats4">${stats3}</div><p>`, DEMO ? `<button class="pill" data-go="sources">How it works</button>` : "") + `
     <div class="grid" id="now">${heroCard({did, rest, week, next, mode, why:a.why, quiet})}</div></div>
     <div class="grid" id="mainTwo">${loadCard()}${quiet ? `<div class="card w6 tone rec"><h2>Recovery</h2><p class="say" style="margin:auto 0 4px">Hidden until you answer.</p><p class="soft">So your answer is really yours.</p></div>` : scoreCard(false) || `<div class="card w6 tone rec"><h2>Recovery</h2><p class="say" style="margin:auto 0 4px">Not enough data yet.</p><p class="soft">It needs last night's numbers.</p></div>`}</div>
-    <div class="ct">${ct("food", "food", "Nutrition", barsOf(week7.map(d => eaten(meals.filter(m => m.day === d)).calories || 0)), g.calories ? num(Math.abs(kLeft)) : num(sum.calories), "kcal", (g.calories ? kLeft >= 0 ? "left today" : "over your goal" : "eaten today") + (pLeft > 5 ? `, ${pLeft} g protein to go` : ", protein done"))}
+    <div class="ct">${ct("food", "food", "Protein", barsOf(week7.map(d => eaten(meals.filter(m => m.day === d)).protein_g || 0)), pAvg == null ? "–" : pAvg, pAvg == null ? "" : "g a day", pAvg == null ? "Log your meals to see it" : g.protein_g ? `Your goal is ${g.protein_g} g` : "Last 7 days")}
       ${ct("health", "sleep", "Sleep", barsOf(days.slice(-7).map(d => +d.sleep_hours || 0)), night ? hm(+night.sleep_hours) : "–", "", night?.day === TODAY ? night.sleep_deep ? `${mins(+night.sleep_deep)} of deep sleep` : "Last night" : "Last night isn't in yet")}
-      ${ct("progress", "power", "Strength", line.length > 1 ? spark(line.map(x => x.v)) : "", up2 == null || !known.length ? "New" : (up2 > 0 ? "+" : "") + up2.toFixed(0) + "%", "", known.length ? `${up} of ${plural(known.length, "lift")} going up` : "Repeat a lift to see it")}
+      ${ct("progress", "power", "Strength", line.length > 1 ? spark(line.map(x => x.v)) : "", up2 == null || !known.length ? "New" : (up2 > 0 ? "+" : "") + up2.toFixed(0) + "%", "", !known.length ? "Repeat a lift to see it" : bestM ? `${from4 ? "In 4 weeks. Most: " : "Most: "}${MUSCLES[bestM.k].toLowerCase()} +${bestM.v.toFixed(0)}%` : "Overall, all your lifts")}
       ${ct("health", "heart", "Heart", hr.length > 1 ? spark(hr.map(d => +d.hrv)) : "", hr.length ? Math.round(hr.at(-1).hrv) : "–", "ms HRV", hr.at(-1)?.resting_hr ? `${Math.round(hr.at(-1).resting_hr)} bpm at rest` : "")}</div>
     <div class="grid" id="eatNow">
       <div class="card w12"><div class="now"><div><p class="say">${eat[0]}</p><p class="soft">${eat[1]}</p></div></div>
